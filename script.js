@@ -1,40 +1,50 @@
-// Demonstração da abertura: liga o que o cliente escreveu ao produto do cadastro.
-// As respostas são de pedidos de teste do projeto, fixas aqui. A página não chama a IA.
-const demo = document.getElementById("demo");
-const linhas = [...demo.querySelectorAll("button")];
-const achado = demo.querySelector(".achado");
-const fio = demo.querySelector(".fio");
+// Linha que liga as etapas da trajetória.
+const caminho = document.getElementById("caminho");
+const etapas = [...caminho.querySelectorAll("li")];
 
-// Posição sem contar a inclinação do cartão, que mudaria durante a animação.
 function ligar() {
-  const base = demo.getBoundingClientRect();
-  const de = demo.querySelector("[aria-pressed=true]").getBoundingClientRect();
-  const x2 = achado.offsetLeft, y2 = achado.offsetTop;
-  const deitado = x2 > 50;
-  const x1 = de.right - base.left, y1 = de.top - base.top + de.height / 2;
-  const fim = deitado ? [x2 + 2, y2 + achado.offsetHeight / 2] : [achado.offsetWidth * 0.8, y2 + 4];
-  const meio = deitado ? (fim[0] - x1) * 0.55 : 70;
-  const curva = deitado
-    ? `C ${x1 + meio} ${y1}, ${fim[0] - meio} ${fim[1]}, ${fim}`
-    : `C ${Math.min(x1 + meio, base.width)} ${y1}, ${fim[0]} ${fim[1] - meio}, ${fim}`;
-  fio.firstElementChild.setAttribute("d", `M ${x1} ${y1} ${curva}`);
+  const lado = etapas[1].offsetLeft > etapas[0].offsetLeft + etapas[0].offsetWidth;
+  const pontos = etapas.slice(1).map((b, n) => {
+    const a = etapas[n];
+    if (lado) {
+      const x1 = a.offsetLeft + a.offsetWidth, x2 = b.offsetLeft, meio = (x2 - x1) / 2;
+      const y1 = a.offsetTop + a.offsetHeight * 0.3, y2 = b.offsetTop + b.offsetHeight * 0.7;
+      return `M ${x1} ${y1} C ${x1 + meio * 1.6} ${y1}, ${x2 - meio * 1.6} ${y2}, ${x2} ${y2}`;
+    }
+    const x = caminho.offsetWidth / 2, y1 = a.offsetTop + a.offsetHeight - 2, y2 = b.offsetTop + 4;
+    return `M ${x - 30} ${y1} C ${x - 30} ${y2}, ${x + 30} ${y1}, ${x + 30} ${y2}`;
+  });
+  caminho.querySelector("path").setAttribute("d", pontos.join(" "));
+}
+new ResizeObserver(ligar).observe(caminho);
+
+// Projetos. O endereço muda junto (#agente, #arkon), para dar para mandar o link direto de um deles.
+const projetos = [...document.querySelectorAll("dialog")];
+
+function abrir(projeto) {
+  if (projeto.open) return;
+  projeto.showModal();
+  projeto.scrollTop = 0;
+  history.replaceState(null, "", `#${projeto.id}`);
+}
+function abrirPeloEndereco() {
+  const projeto = projetos.find((p) => `#${p.id}` === location.hash);
+  for (const p of projetos) if (p !== projeto && p.open) p.close();
+  if (projeto) abrir(projeto);
 }
 
-function escolher(linha) {
-  for (const l of linhas) l.setAttribute("aria-pressed", l === linha);
-  const { produto, codigo } = linha.dataset;
-  achado.classList.toggle("falta", !codigo);
-  achado.querySelector(".quem").textContent = codigo ? "Meu agente encontrou" : "Meu agente não chuta";
-  achado.querySelector(".produto").textContent = produto;
-  achado.querySelector(".codigo").textContent = codigo ?? "Uma pessoa decide";
-  ligar();
-  fio.classList.remove("riscar");
-  achado.classList.remove("pular-fora");
-  void demo.offsetWidth; // reinicia a animação
-  fio.classList.add("riscar");
-  achado.classList.add("pular-fora");
+for (const botao of document.querySelectorAll("[data-abre]"))
+  botao.addEventListener("click", () => abrir(document.getElementById(botao.dataset.abre)));
+for (const projeto of projetos) {
+  // Clicar fora também fecha.
+  projeto.addEventListener("click", (e) => {
+    const r = projeto.getBoundingClientRect();
+    const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (e.target === projeto && fora) projeto.close();
+  });
+  projeto.addEventListener("close", () => {
+    if (location.hash === `#${projeto.id}`) history.replaceState(null, "", location.pathname + location.search);
+  });
 }
-
-for (const linha of linhas) linha.addEventListener("click", () => escolher(linha));
-new ResizeObserver(ligar).observe(demo);
-document.fonts.ready.then(() => escolher(linhas[0]));
+addEventListener("hashchange", abrirPeloEndereco);
+abrirPeloEndereco();
