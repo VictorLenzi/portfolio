@@ -16,7 +16,7 @@
 <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script src="script.js" defer></script>
-<script src="cena.js" defer></script>
+<script src="predio.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#sobre">Ir para o conteúdo</a>
@@ -34,8 +34,13 @@
       <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a> <a class="botao vazado" href="curriculo-victor-giardine-lenzi.pdf" download>Baixar currículo</a></p>
     </div>
     <div class="desenho">
-      <canvas id="cena" role="img" aria-label="Desenho do caminho de um pedido: ele chega por uma loja no celular ou em um PDF lido por IA, aparece no ERP, e a caixa sai da estante para o caminhão"></canvas>
-      <button type="button" id="pedir">Fazer um pedido</button>
+      <canvas id="predio" role="img" aria-label="Desenho de um prédio cortado ao meio. De baixo para cima: almoxarifado, fábrica, escritório e uma sala com computadores e um robô. A cobertura está em obras."></canvas>
+      <ol class="andares" aria-label="Andares do prédio, do mais recente ao mais antigo" reversed>
+        <li><button type="button" data-andar="3" aria-expanded="false" aria-controls="andar-3"><span>Hoje</span> Web e IA</button><p id="andar-3">Crio sites, sistemas e agentes de IA, e curso Análise e Desenvolvimento de Sistemas.</p></li>
+        <li><button type="button" data-andar="2" aria-expanded="false" aria-controls="andar-2"><span>2026</span> Desenvolvedor pleno</button><p id="andar-2">Na Customax, assumi a conta de um cliente de grande porte, em dupla com a analista.</p></li>
+        <li><button type="button" data-andar="1" aria-expanded="false" aria-controls="andar-1"><span>2024 a 2026</span> Desenvolvedor júnior</button><p id="andar-1">Entrei na Customax e passei quatro meses dentro da fábrica de um cliente, criando com quem usava o sistema.</p></li>
+        <li><button type="button" data-andar="0" aria-expanded="true" aria-controls="andar-0"><span>2020 a 2024</span> Almoxarifado</button><p id="andar-0">Comecei na Jartec como estagiário. Cuidei do estoque, da expedição e das notas fiscais.</p></li>
+      </ol>
     </div>
   </div>
 </header>
