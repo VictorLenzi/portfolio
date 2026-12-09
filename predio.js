@@ -54,12 +54,21 @@ function bloco(x, y, z, l, p, h, [cima, frente, lado]) {
   face(frente, [x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]);
   face(lado, [X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]);
 }
-// Bloco com o topo deslocado para o lado.
-function inclinado(x, y, z, l, p, h, d, [cima, frente, lado]) {
-  const X = x + l, Y = y + p, Z = z + h;
-  face(cima, [x + d, y, Z], [X + d, y, Z], [X + d, Y, Z], [x + d, Y, Z]);
-  face(lado, [X, y, z], [X, Y, z], [X + d, Y, Z], [X + d, y, Z]);
-  face(frente, [x, Y, z], [X, Y, z], [X + d, Y, Z], [x + d, Y, Z]);
+// Pedaço de braço que gira em volta do ombro (x, z), sem deformar. Ângulo zero é para baixo.
+function membro(x, y, z, angulo, de, ate, [cima, frente, lado]) {
+  const sen = Math.sin(angulo), cos = Math.cos(angulo), m = 0.08, Y = y + 0.22;
+  const p = [[-m, de], [m, de], [m, ate], [-m, ate]].map(([u, v]) => [x + u * cos + v * sen, z + u * sen - v * cos]);
+  const normais = [[-sen, cos], [cos, sen], [sen, -cos], [-cos, -sen]];
+  normais.forEach(([nx, nz], i) => {
+    if (nx * 0.531 + nz * 0.412 <= 0) return; // lado que não aparece
+    const [A, B] = [p[i], p[(i + 1) % 4]];
+    face(mistura(lado, cima, Math.max(0, nz) ** 2), [A[0], y, A[1]], [B[0], y, B[1]], [B[0], Y, B[1]], [A[0], Y, A[1]]);
+  });
+  face(frente, ...p.map(([X, Z]) => [X, Y, Z]));
+}
+function mistura(a, b, t) {
+  const canal = (cor, i) => parseInt(cor.slice(i, i + 2), 16);
+  return "#" + [1, 3, 5].map((i) => Math.round(canal(a, i) + (canal(b, i) - canal(a, i)) * t).toString(16).padStart(2, "0")).join("");
 }
 // Pinta em uma superfície virada para a frente. 40 pontos valem uma unidade do desenho.
 function naFrente(x, y, z, pintar) {
@@ -120,21 +129,22 @@ function pessoa(x, y, z, { camisa = COR.vermelho, costas = false, capacete = fal
   bloco(x + 0.03 + anda * 0.5, y - 0.12, z, 0.22, 0.26, perna, calca);
   const c = z + perna + pulo;
   bloco(x - 0.31, y - 0.17, c, 0.62, 0.34, 0.68, camisa);
-  bloco(x - 0.47, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
-  if (aceno === null) bloco(x + 0.31, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
-  else {
-    // Braço levantado, com a mão indo de um lado para o outro.
-    const d = 0.2 + aceno * 0.16;
-    bloco(x + 0.31, y - 0.1, c + 0.44, 0.34, 0.22, 0.2, camisa);
-    inclinado(x + 0.5, y - 0.1, c + 0.62, 0.17, 0.22, 0.42, d, camisa);
-    inclinado(x + 0.5 + d, y - 0.1, c + 1.04, 0.17, 0.22, 0.18, d * 0.43, COR.pele);
-  }
+  const braco = (X, angulo) => {
+    const partes = [[0.43, 0.57, COR.pele], [-0.08, 0.43, camisa]];
+    if (Math.sin(angulo) * 0.531 > Math.cos(angulo) * 0.412) partes.reverse(); // erguido, a mão fica na frente
+    for (const [de, ate, cor] of partes) membro(X, y - 0.1, c + 0.58, angulo, de, ate, cor);
+  };
+  if (aceno === null) {
+    bloco(x - 0.47, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
+    bloco(x + 0.31, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
+  } else braco(x - 0.39, 0);
   bloco(x - 0.24, y - 0.2, c + 0.72, 0.48, 0.42, 0.46, costas ? COR.cabelo : COR.pele);
   if (capacete) {
     bloco(x - 0.28, y - 0.25, c + 1.08, 0.56, 0.52, 0.22, COR.branco);
     bloco(x - 0.32, y + 0.2, c + 1.06, 0.64, 0.16, 0.06, COR.branco);
   } else bloco(x - 0.27, y - 0.24, c + 1.06, 0.54, 0.46, 0.18, COR.cabelo);
   if (!costas) naFrente(x - 0.24, y + 0.22, c + 1.18, () => { ret("#382823", 5.5, 8, 2.4, 3.4); ret("#382823", 12, 8, 2.4, 3.4); });
+  if (aceno !== null) braco(x + 0.39, aceno);
   if (carga) caixa(x - 0.36, y + 0.16, c + 0.08, 0.72, COR.branco);
 }
 
@@ -419,7 +429,15 @@ if (!parado) {
 // No fim da página, o mesmo boneco acena ao lado do contato.
 const fim = document.getElementById("aceno");
 const gFim = fim.getContext("2d");
-let acenando = false;
+let acenando = false, inicio = 0;
+// Levanta o braço, acena três vezes, abaixa e descansa.
+const suave = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+function anguloDoAceno(t) {
+  t %= 5.6;
+  const erguido = suave((t - 0.3) / 0.6) - suave((t - 3.3) / 0.7);
+  const balanco = t > 0.9 && t < 3.3 ? Math.sin(((t - 0.9) / 2.4) * Math.PI * 6) * 0.2 : 0;
+  return erguido * 2.6 + balanco;
+}
 function acenar(agora) {
   const guardado = [g, s, ox, oy, base];
   const l = fim.clientWidth, h = fim.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
@@ -431,7 +449,7 @@ function acenar(agora) {
   ox = l * 0.4;
   oy = h - s * 0.09;
   base = 0;
-  pessoa(0, 0, 0, { aceno: parado ? 0.6 : Math.sin(agora / 170), calca: COR.ferro });
+  pessoa(0, 0, 0, { aceno: parado ? 2.6 : anguloDoAceno(Math.max(0, agora - inicio) / 1000), calca: COR.ferro });
   [g, s, ox, oy, base] = guardado;
   if (acenando) requestAnimationFrame(acenar);
 }
@@ -440,6 +458,6 @@ if (!parado) {
   new IntersectionObserver(([e]) => {
     const voltou = e.isIntersecting && !acenando;
     acenando = e.isIntersecting;
-    if (voltou) requestAnimationFrame(acenar);
+    if (voltou) { inicio = performance.now(); requestAnimationFrame(acenar); }
   }).observe(fim);
 }
