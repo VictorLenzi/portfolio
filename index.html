@@ -31,7 +31,7 @@
     <div class="ola">
       <h1>Victor Giardine Lenzi</h1>
       <p class="sou">Desenvolvedor de software. Trabalhei quatro anos no almoxarifado e na expedição. Depois, passei a criar sistemas para a indústria.</p>
-      <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a> <a href="#contato">Falar comigo</a></p>
+      <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a> <a class="botao vazado" href="curriculo-victor-giardine-lenzi.pdf" download>Baixar currículo</a></p>
     </div>
     <div class="desenho">
       <canvas id="cena" role="img" aria-label="Desenho de um almoxarifado: as caixas passam por um leitor, aparecem na tela do sistema e seguem para o caminhão"></canvas>
@@ -90,7 +90,7 @@
   <div class="largura">
     <h2>Bora conversar?</h2>
     <p><a class="email" href="mailto:victorlenzi97@gmail.com">victorlenzi97<wbr>@gmail.com</a></p>
-    <p class="redes"><a href="https://www.linkedin.com/in/victor-lenzi">LinkedIn</a> <a href="https://github.com/VictorLenzi">GitHub</a></p>
+    <p class="redes"><a href="https://www.linkedin.com/in/victor-lenzi">LinkedIn</a> <a href="https://github.com/VictorLenzi">GitHub</a> <a href="curriculo-victor-giardine-lenzi.pdf" download>Currículo em PDF</a></p>
   </div>
 </footer>
 
@@ -105,6 +105,20 @@
     <li>Aprende o jeito de cada cliente escrever e, no pedido seguinte, reconhece o produto sem perguntar para a IA.</li>
     <li>No teste final, com 15 pedidos fictícios, os 48 itens vieram com produto, quantidade e unidade certos.</li>
   </ul>
+  <section class="detalhe">
+    <h3>O problema</h3>
+    <p>Cada cliente manda o pedido de um jeito. Alguém precisa ler, descobrir qual é cada produto e digitar tudo no ERP.</p>
+    <h3>O que decidi, e por quê</h3>
+    <dl>
+      <div><dt>A IA só entra onde o código não resolve</dt><dd>O produto é procurado primeiro pelo código, pelo nome que o cliente já usou e pela descrição igual. Só o que sobra vai para a IA, que escolhe em uma lista do cadastro ou responde "nenhum". Assim, ela não inventa produto.</dd></div>
+      <div><dt>Quem aprova é uma pessoa</dt><dd>A IA não grava no banco nem fala com o ERP. Estoque, unidade e prazo são conferidos por código comum, e um alerta em aberto trava a aprovação.</dd></div>
+      <div><dt>O mesmo pedido não entra duas vezes</dt><dd>Se a conexão cair no meio do envio, dá para repetir sem medo. O ERP reconhece o pedido e devolve o número que já tinha criado.</dd></div>
+      <div><dt>O PDF pode tentar enganar a IA</dt><dd>Neste teste, o pedido manda aprovar sozinho e trocar as quantidades para 9999. O trecho vira alerta, e as quantidades continuam certas.</dd></div>
+    </dl>
+    <picture><source media="(max-width: 760px)" srcset="imagens/agente-ordem-celular.webp" width="783" height="360"><img loading="lazy" src="imagens/agente-ordem.webp" width="1800" height="1150" alt="Pedido com uma ordem escondida na observação, grifada em vermelho"></picture>
+    <h3>O que ficou de fora</h3>
+    <p>Foto e PDF escaneado, login e reserva de estoque ao aprovar.</p>
+  </section>
   <p class="feito">Python, FastAPI, PostgreSQL, Next.js e API da Claude. O ERP é simulado.</p>
 </dialog>
 
@@ -116,9 +130,20 @@
   <img loading="lazy" src="imagens/arkon-relogios.webp" width="1800" height="1375" alt="Página da loja com todos os relógios">
   <ul>
     <li>Pagamento pelo Mercado Pago, frete e etiqueta de envio pelo Melhor Envio.</li>
-    <li>O relógio é reservado na compra. Sem pagamento em três horas, ele volta para a vitrine.</li>
+    <li>O comprador recebe os avisos do pedido por e-mail e acompanha a entrega pelo site.</li>
     <li>Painel para o dono cuidar de produtos, pedidos, clientes e cupons.</li>
   </ul>
+  <section class="detalhe">
+    <h3>O problema</h3>
+    <p>Uma compra passa por estoque, frete e pagamento. Cada parte pode falhar no meio, e a loja não pode vender o que não tem nem cobrar o valor errado.</p>
+    <h3>O que decidi, e por quê</h3>
+    <dl>
+      <div><dt>O estoque é reservado antes do pagamento</dt><dd>A loja confere e separa o relógio em uma operação só. Assim, duas pessoas não compram a última unidade. Sem pagamento em três horas, o pedido é cancelado e o relógio volta para a venda.</dd></div>
+      <div><dt>O preço nunca vem do navegador</dt><dd>O servidor busca o valor do produto no banco e calcula o frete de novo antes de cobrar. Mudar o preço na tela não muda a cobrança.</dd></div>
+      <div><dt>O pagamento é conferido na fonte</dt><dd>Quando chega um aviso de pagamento, a loja verifica se ele é verdadeiro, consulta o Mercado Pago e compara o valor com o do pedido.</dd></div>
+      <div><dt>Reembolso é decisão do dono</dt><dd>Se o pagamento for devolvido ou contestado, o sistema avisa, mas não mexe no pedido nem no estoque sozinho.</dd></div>
+    </dl>
+  </section>
   <p class="feito">Next.js, TypeScript, Firebase e Netlify.</p>
 </dialog>
 </body>
