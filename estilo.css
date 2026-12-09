@@ -52,7 +52,7 @@ h1 { font-size: clamp(3rem, 6vw, 6.25rem); }
 .placar div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .placar dd { color: var(--rosa); font-size: clamp(5rem, 9.5vw, 9rem); font-weight: 800; line-height: .85; letter-spacing: -.06em; }
 .placar dt { margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; max-width: 15em; }
-.sei { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; }
+.sei { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 .sei p { margin-top: .5rem; }
 
 /* Projetos */
@@ -103,6 +103,9 @@ h1 { font-size: clamp(3rem, 6vw, 6.25rem); }
 .email { display: inline-block; margin-top: 2.5rem; font-size: clamp(1.5rem, 4.4vw, 4rem); font-weight: 750; letter-spacing: -.03em; line-height: 1.1; text-decoration-thickness: .08em; }
 .redes { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 2.5rem; font-weight: 650; font-size: 1.375rem; }
 
+@media (max-width: 1100px) {
+  .sei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 820px) {
   .abertura { min-height: 0; }
   .palco { grid-template-columns: minmax(0, 1fr); padding-top: 1.5rem; }
