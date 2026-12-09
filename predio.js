@@ -1,7 +1,7 @@
 // Desenho da abertura: um prédio cortado ao meio, em que cada andar é uma fase da carreira.
 // O boneco sobe de elevador até o andar escolhido na lista ou no próprio desenho.
 const tela = document.getElementById("predio");
-const g = tela.getContext("2d");
+let g = tela.getContext("2d");
 const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const botoes = [...document.querySelectorAll("[data-andar]")];
 
@@ -53,6 +53,13 @@ function bloco(x, y, z, l, p, h, [cima, frente, lado]) {
   face(cima, [x, y, Z], [X, y, Z], [X, Y, Z], [x, Y, Z]);
   face(frente, [x, Y, z], [X, Y, z], [X, Y, Z], [x, Y, Z]);
   face(lado, [X, y, z], [X, Y, z], [X, Y, Z], [X, y, Z]);
+}
+// Bloco com o topo deslocado para o lado.
+function inclinado(x, y, z, l, p, h, d, [cima, frente, lado]) {
+  const X = x + l, Y = y + p, Z = z + h;
+  face(cima, [x + d, y, Z], [X + d, y, Z], [X + d, Y, Z], [x + d, Y, Z]);
+  face(lado, [X, y, z], [X, Y, z], [X + d, Y, Z], [X + d, y, Z]);
+  face(frente, [x, Y, z], [X, Y, z], [X + d, Y, Z], [x + d, Y, Z]);
 }
 // Pinta em uma superfície virada para a frente. 40 pontos valem uma unidade do desenho.
 function naFrente(x, y, z, pintar) {
@@ -106,15 +113,22 @@ function monitor(x, y, l, h, pintar) {
   });
 }
 
-function pessoa(x, y, z, { camisa = COR.vermelho, costas = false, capacete = false, carga = false, passo = 0, sentada = false } = {}) {
+function pessoa(x, y, z, { camisa = COR.vermelho, costas = false, capacete = false, carga = false, passo = 0, sentada = false, aceno = null, calca = COR.escuro } = {}) {
   const anda = Math.sin(passo * 9) * 0.17, pulo = Math.abs(Math.sin(passo * 9)) * 0.05;
   const perna = sentada ? 0.5 : 0.72;
-  bloco(x - 0.25 - anda * 0.5, y - 0.12, z, 0.22, 0.26, perna, COR.escuro);
-  bloco(x + 0.03 + anda * 0.5, y - 0.12, z, 0.22, 0.26, perna, COR.escuro);
+  bloco(x - 0.25 - anda * 0.5, y - 0.12, z, 0.22, 0.26, perna, calca);
+  bloco(x + 0.03 + anda * 0.5, y - 0.12, z, 0.22, 0.26, perna, calca);
   const c = z + perna + pulo;
   bloco(x - 0.31, y - 0.17, c, 0.62, 0.34, 0.68, camisa);
   bloco(x - 0.47, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
-  bloco(x + 0.31, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
+  if (aceno === null) bloco(x + 0.31, y - 0.1, c + 0.08, 0.16, 0.22, 0.58, camisa);
+  else {
+    // Braço levantado, com a mão indo de um lado para o outro.
+    const d = 0.2 + aceno * 0.16;
+    bloco(x + 0.31, y - 0.1, c + 0.44, 0.34, 0.22, 0.2, camisa);
+    inclinado(x + 0.5, y - 0.1, c + 0.62, 0.17, 0.22, 0.42, d, camisa);
+    inclinado(x + 0.5 + d, y - 0.1, c + 1.04, 0.17, 0.22, 0.18, d * 0.43, COR.pele);
+  }
   bloco(x - 0.24, y - 0.2, c + 0.72, 0.48, 0.42, 0.46, costas ? COR.cabelo : COR.pele);
   if (capacete) {
     bloco(x - 0.28, y - 0.25, c + 1.08, 0.56, 0.52, 0.22, COR.branco);
@@ -400,4 +414,32 @@ if (!parado) {
     rodando = e.isIntersecting;
     if (voltou) { antes = performance.now(); requestAnimationFrame(quadro); }
   }).observe(tela);
+}
+
+// No fim da página, o mesmo boneco acena ao lado do contato.
+const fim = document.getElementById("aceno");
+const gFim = fim.getContext("2d");
+let acenando = false;
+function acenar(agora) {
+  const guardado = [g, s, ox, oy, base];
+  const l = fim.clientWidth, h = fim.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  if (fim.width !== Math.round(l * d)) { fim.width = Math.round(l * d); fim.height = Math.round(h * d); }
+  gFim.setTransform(d, 0, 0, d, 0, 0);
+  gFim.clearRect(0, 0, l, h);
+  g = gFim;
+  s = h / 2.35;
+  ox = l * 0.4;
+  oy = h - s * 0.09;
+  base = 0;
+  pessoa(0, 0, 0, { aceno: parado ? 0.6 : Math.sin(agora / 170), calca: COR.ferro });
+  [g, s, ox, oy, base] = guardado;
+  if (acenando) requestAnimationFrame(acenar);
+}
+new ResizeObserver(() => { if (!acenando) acenar(0); }).observe(fim);
+if (!parado) {
+  new IntersectionObserver(([e]) => {
+    const voltou = e.isIntersecting && !acenando;
+    acenando = e.isIntersecting;
+    if (voltou) requestAnimationFrame(acenar);
+  }).observe(fim);
 }
