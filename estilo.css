@@ -67,12 +67,12 @@ h1 { font-size: clamp(3rem, 6vw, 6.25rem); }
 .cartao:hover { transform: rotate(-1deg) scale(1.015); }
 .cartao + .cartao:hover { transform: rotate(1deg) scale(1.015); }
 .cartao:focus-visible { outline-color: var(--rosa); }
-.c-agente { background: var(--vermelho); }
+.c-agente { background: var(--claro); color: var(--grafite); }
 .c-arkon { background: #17171a; }
 .foto { display: block; height: clamp(15rem, 31vw, 29rem); overflow: hidden; }
 .foto img { height: 100%; object-fit: cover; transition: transform .5s; }
 .c-agente .foto { padding: 2.25rem 0 0 2.25rem; }
-.c-agente .foto img { object-position: 0 0; border-radius: 10px 0 0; }
+.c-agente .foto img { object-position: 0 0; border-radius: 10px 0 0; box-shadow: 0 0 0 1px #1d1e2326; }
 .cartao:hover .foto img { transform: scale(1.04); }
 .nome { font-size: clamp(1.75rem, 3.3vw, 3rem); font-weight: 760; letter-spacing: -.04em; line-height: 1; margin: 2rem 2rem .6rem; }
 .tipo { margin-inline: 2rem; font-size: 1.1875rem; }
