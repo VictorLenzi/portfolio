@@ -37,10 +37,10 @@ h1 { font-size: clamp(3rem, 6vw, 6.25rem); }
 .sou { font-size: clamp(1.1875rem, 1.55vw, 1.5rem); line-height: 1.45; margin-top: 1.75rem; max-width: 27em; }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 2.25rem; }
 .desenho { display: flex; flex-direction: column; align-items: center; margin-right: -3vw; }
-#cena { width: 100%; aspect-ratio: 21.2 / 17.6; max-height: 76svh; }
-#mandar { border: 2px solid #6a6d7b; border-radius: 99px; background: none; font-weight: 600; font-size: 1rem; padding: .6rem 1.25rem; }
-#mandar:hover { border-color: var(--rosa); color: var(--rosa); }
-#mandar:active { transform: translateY(2px); }
+#cena { width: 100%; aspect-ratio: 22.8 / 17.8; max-height: 76svh; }
+#pedir { border: 2px solid #6a6d7b; border-radius: 99px; background: none; font-weight: 600; font-size: 1rem; padding: .6rem 1.25rem; }
+#pedir:hover { border-color: var(--rosa); color: var(--rosa); }
+#pedir:active { transform: translateY(2px); }
 
 /* Sobre */
 .sobre { padding-block: clamp(5rem, 11vw, 10rem); }
