@@ -44,14 +44,17 @@ h1 { font-size: clamp(3rem, 6vw, 6.25rem); }
 
 /* Sobre */
 .sobre { padding-block: clamp(5rem, 11vw, 10rem); }
-.historia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 5vw; margin-top: clamp(2rem, 4vw, 3.5rem); font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.45; }
+.historia { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem); font-size: clamp(1.1875rem, 1.7vw, 1.5rem); line-height: 1.45; }
 .caminho { list-style: none; margin-top: clamp(3rem, 6vw, 5.5rem); }
 .caminho li { display: grid; grid-template-columns: 9rem minmax(0, 4fr) minmax(0, 6fr); gap: .25rem 2rem; align-items: baseline; padding-block: 1.5rem; border-top: 1px solid #4a4d59; }
 .caminho span { color: var(--rosa); font-weight: 650; }
-.placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem 5vw; margin-block: clamp(3.5rem, 7vw, 6.5rem); }
+.placar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.5rem; margin-block: clamp(3.5rem, 7vw, 6.5rem); }
 .placar div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .placar dd { color: var(--rosa); font-size: clamp(5rem, 9.5vw, 9rem); font-weight: 800; line-height: .85; letter-spacing: -.06em; }
-.placar dt { margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; max-width: 15em; }
+.placar dt { margin-top: 1.25rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+/* Tira o espaço vazio que a fonte deixa antes do 1 e do 3, para encostar na margem. */
+.placar div:nth-child(1) dd { margin-left: -.08em; }
+.placar div:nth-child(2) dd { margin-left: -.035em; }
 .sei { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 .sei p { margin-top: .5rem; }
 
