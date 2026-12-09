@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Victor Lenzi, desenvolvedor de software</title>
+<title>Victor Giardine Lenzi, desenvolvedor de software</title>
 <meta name="description" content="Desenvolvedor de software em Jaraguá do Sul, SC. ERP, APIs, telas web e IA, com quatro anos de logística antes do código.">
-<meta name="theme-color" content="#1f3dff">
+<meta name="theme-color" content="#1d1e23">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Victor Lenzi, desenvolvedor de software">
+<meta property="og:title" content="Victor Giardine Lenzi, desenvolvedor de software">
 <meta property="og:description" content="ERP, APIs, telas web e IA, com quatro anos de logística antes do código.">
 <meta property="og:url" content="https://victorlenzi.github.io/">
 <meta property="og:image" content="https://victorlenzi.github.io/imagens/capa.png">
@@ -16,26 +16,27 @@
 <link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 <script src="script.js" defer></script>
+<script src="cena.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#sobre">Ir para o conteúdo</a>
 
 <header class="abertura">
-  <nav aria-label="Principal">
+  <nav class="largura" aria-label="Principal">
     <a href="#sobre">Sobre</a>
     <a href="#projetos">Projetos</a>
     <a href="#contato">Contato</a>
   </nav>
-  <h1><span>Victor</span> <span>Lenzi</span></h1>
-  <p class="sou">Sou desenvolvedor de software. Antes de criar sistemas para a indústria, trabalhei quatro anos no almoxarifado e na expedição.</p>
-
-  <div class="caminho" id="caminho">
-  <ol aria-label="Minha trajetória">
-    <li><span>2020 a 2024</span><strong>Logística</strong><p>Na Jartec, fui de estagiário a auxiliar. Cuidei do almoxarifado, da expedição e das notas fiscais.</p></li>
-    <li><span>2024 a 2026</span><strong>ERP</strong><p>Na Customax, fui de júnior a pleno. Customizei ERP e criei APIs para telas web e coletores.</p></li>
-    <li><span>Hoje</span><strong>Web e IA</strong><p>Fiz uma loja virtual como freelancer e criei um agente de IA que lê pedidos.</p></li>
-  </ol>
-  <svg aria-hidden="true"><path pathLength="1"/></svg>
+  <div class="largura palco">
+    <div class="ola">
+      <h1>Victor Giardine Lenzi</h1>
+      <p class="sou">Desenvolvedor de software. Trabalhei quatro anos no almoxarifado e na expedição. Depois, passei a criar sistemas para a indústria.</p>
+      <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a> <a href="#contato">Falar comigo</a></p>
+    </div>
+    <div class="desenho">
+      <canvas id="cena" role="img" aria-label="Desenho de um almoxarifado: as caixas passam por um leitor, aparecem na tela do sistema e seguem para o caminhão"></canvas>
+      <button type="button" id="mandar">Mandar mais uma caixa</button>
+    </div>
   </div>
 </header>
 
@@ -47,6 +48,11 @@
         <p>Sou formado em Administração e curso Análise e Desenvolvimento de Sistemas, com conclusão em 2027. Moro em Jaraguá do Sul, SC.</p>
         <p>Na Customax, passei quatro meses dentro da fábrica de um cliente, ouvindo quem usava o sistema e ajustando com a operação rodando. Também treinei três estagiários, e os três foram efetivados.</p>
       </div>
+      <ol class="caminho" aria-label="Minha trajetória">
+        <li><span>2020 a 2024</span><h3>Logística, na Jartec</h3><p>Fui de estagiário a auxiliar. Cuidei do almoxarifado, da expedição e das notas fiscais.</p></li>
+        <li><span>2024 a 2026</span><h3>ERP, na Customax</h3><p>Fui de júnior a pleno. Customizei ERP e criei APIs para telas web e coletores.</p></li>
+        <li><span>Hoje</span><h3>Web e IA</h3><p>Fiz uma loja virtual como freelancer e criei um agente de IA que lê pedidos.</p></li>
+      </ol>
       <dl class="placar">
         <div><dt>ordens de serviço concluídas</dt><dd>194</dd></div>
         <div><dt>clientes, a maioria indústrias têxteis</dt><dd>30</dd></div>
